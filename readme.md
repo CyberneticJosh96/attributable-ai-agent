@@ -12,7 +12,7 @@ An AI agent on Microsoft Foundry that answers security questions from tamper-pro
 | --- | --- | --- |
 | **1. Attributable agent** | A Foundry agent with its own Entra identity, reading tamper proof data through a GET-only tool. Finding: the tool authenticated as the shared Foundry identity, so attribution needed trace and storage log correlation. | This page |
 | **2. AI gateway** | APIM in front of the model: certificate based Entra tokens, `validate-jwt` with audience and role checks, per identity rate and token limits, keyless managed identity to Foundry, and logs that record why every call was allowed or denied. | [docs/part2-ai-gateway.md](docs/part2-ai-gateway.md) |
-| **3. Threat model** | NIST AI 600-1 triage of the agent: 5 of 12 risks apply (2 covered, 2 partial, 1 gap), each tied to evidence or marked as a gap. STRIDE and the OWASP LLM and Agentic Top 10 in progress. | [threat-model/](threat-model/) |
+| **3. Threat model** | NIST AI 600-1 triage, a data flow diagram with a STRIDE threat model, and the OWASP LLM Top 10 (2026) mapping, each tied to evidence or marked as a gap. OWASP Agentic Top 10 planned. | [threat-model/](threat-model/) |
 
 **Part 2 in one line:** the gateway sends the same 401 to every rejected caller, but the logs record exactly why (`TokenNotPresent`, `TokenInvalidAudience`, `OpenAITokenLimitExceeded`) and which verified app made every allowed call.
 
@@ -52,7 +52,7 @@ AI agents are starting to touch security data. The hard question isn't whether t
 | Framework | Item | How this project addresses it |
 | --- | --- | --- |
 | OWASP Top 10 for LLM Applications | LLM01 Prompt Injection | Indirect prompt injection guardrail; planted injection blocked ([23c](evidence/23c-injection-blocked.png)) |
-| OWASP Top 10 for LLM Applications | LLM06 Excessive Agency | GET-only tool and read-only role; write requests refused ([18](evidence/18-tool-spec.png), [23a](evidence/23a-write-refused.png)) |
+| OWASP Top 10 for LLM Applications | LLM03 Excessive Agency | GET-only tool and read-only role; write requests refused ([18](evidence/18-tool-spec.png), [23a](evidence/23a-write-refused.png)) |
 | OWASP Top 10 for LLM Applications | LLM02 Sensitive Information Disclosure | Sensitive data leakage guardrail; synthetic data disclosed ([05b](evidence/05b-guardrail-sensitive-data.png), [21b](evidence/21b-synthetic-disclosed.png)) |
 | Zero Trust | Verify explicitly | API keys disabled; every call authenticates with an Entra identity ([04](evidence/04-foundry-key-auth-disabled.png)) | Part 2 closes this gap at the gateway: every call is attributed to a verified app identity in one log table ([docs/part2-ai-gateway.md](docs/part2-ai-gateway.md)).
 | Zero Trust | Least privilege | Container-scoped roles; three scoped Graph permissions ([11a](evidence/11a-collector-storage-role.png), [12](evidence/12-graph-permissions.png)) |
