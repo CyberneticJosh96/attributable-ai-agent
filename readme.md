@@ -12,7 +12,7 @@ An AI agent on Microsoft Foundry that answers security questions from tamper-pro
 | --- | --- | --- |
 | **1. Attributable agent** | A Foundry agent with its own Entra identity, reading tamper proof data through a GET-only tool. Finding: the tool authenticated as the shared Foundry identity, so attribution needed trace and storage log correlation. | This page |
 | **2. AI gateway** | APIM in front of the model: certificate based Entra tokens, `validate-jwt` with audience and role checks, per identity rate and token limits, keyless managed identity to Foundry, and logs that record why every call was allowed or denied. | [docs/part2-ai-gateway.md](docs/part2-ai-gateway.md) |
-| **3. Threat model** | NIST AI 600-1 triage, a data flow diagram with a STRIDE threat model, and the OWASP LLM Top 10 (2026) mapping, each tied to evidence or marked as a gap. OWASP Agentic Top 10 planned. | [threat-model/](threat-model/) |
+| **3. Threat model** | NIST AI 600-1 triage, a data flow diagram with a STRIDE threat model, the OWASP LLM Top 10 (2026) mapping and a MITRE ATLAS technique mapping, each tied to evidence or marked as a gap. OWASP Agentic Top 10 planned. | [threat-model/](threat-model/) |
 
 **Part 2 in one line:** the gateway sends the same 401 to every rejected caller, but the logs record exactly why (`TokenNotPresent`, `TokenInvalidAudience`, `OpenAITokenLimitExceeded`) and which verified app made every allowed call.
 
