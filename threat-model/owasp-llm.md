@@ -13,7 +13,7 @@ The 2026 edition came out in August 2026. It kept all ten risks from 2025 and re
 - **System Prompt Leakage became Hidden Context Exposure (LLM08).** It now covers tool schemas and workflow logic, not just the prompt.
 - **Excessive Agency moved up to LLM03.** It was LLM06 in 2025.
 
-**Where it stops.** The list treats the model as one component inside an application. Risks specific to agents, like tool misuse and identity abuse, are in the OWASP Top 10 for Agentic Applications (`owasp-agentic.md`, planned).
+**Where it stops.** The list treats the model as one component inside an application. Risks specific to agents, like tool misuse and identity abuse, are in the OWASP Top 10 for Agentic Applications ([owasp-agentic.md](owasp-agentic.md)).
 
 ## Mapping
 

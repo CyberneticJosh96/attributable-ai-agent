@@ -17,7 +17,7 @@ STRIDE is a threat classification model from Microsoft. Each letter is a type of
 | D | Denial of service | Availability |
 | E | Elevation of privilege | Authorization |
 
-**Where it stops.** STRIDE wasn't built for threats specific to agents, such as goal hijacking and tool misuse. Those are covered in `owasp-agentic.md` (planned).
+**Where it stops.** STRIDE wasn't built for threats specific to agents, such as goal hijacking and tool misuse. Those are covered in [owasp-agentic.md](owasp-agentic.md).
 
 ## Method
 1. **Per element.** Each element is checked against the categories that apply to its type: external entities for S and R, processes for all six, data stores for T, I and D, plus R for the log store because it holds the audit trail.
@@ -122,4 +122,4 @@ These rows cover the flows that cross a trust boundary where the flow adds a thr
 4. **The gateway can be bypassed.** Anyone with an Entra role on the Foundry resource can call the model directly and skip validate-jwt and the limits (S-07).
 5. **Telemetry is a second copy of the data, and its integrity isn't verified.** Traces hold snapshot contents (I-07), and whether a leaked connection string could inject fake traces hasn't been checked (T-11).
 
-Every Partial and Gap row moves to `gaps.md` (planned), with the control or test that would close it.
+The main open items from this file and the other four frameworks are consolidated in the [threat model README](README.md#open-items), each with the control or test that would close it.

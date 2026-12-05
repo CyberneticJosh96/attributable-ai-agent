@@ -15,7 +15,7 @@ NIST AI 600-1 is a profile of the NIST AI Risk Management Framework (AI RMF 1.0)
 
 It names 12 risks that generative AI creates or makes worse, and more than 200 suggested actions, each tagged with the risks it addresses. This triage uses the July 2024 version, which is still current.
 
-**Why use it here, and where it stops.** The system runs on a generative model, so 600-1's risks apply to it. But 600-1 doesn't extend to agentic AI. Risks specific to agents, like tool misuse and identity abuse, are covered separately in `owasp-agentic.md` (planned).
+**Why use it here, and where it stops.** The system runs on a generative model, so 600-1's risks apply to it. But 600-1 doesn't extend to agentic AI. Risks specific to agents, like tool misuse and identity abuse, are covered separately in [owasp-agentic.md](owasp-agentic.md).
 ## Triage
 
 ### In scope
@@ -55,4 +55,4 @@ It names 12 risks that generative AI creates or makes worse, and more than 200 s
 - **NIST-07 Human-AI Configuration:** Add a line to every answer telling the reader to check the cited file before acting on it.
 - **NIST-12 Value Chain:** Record the model, version, provider and deployment type, and link the provider's published documentation for the model.
 
-**The bigger gap is the framework's, not the system's.** 600-1 was written for generative AI, not agents. Part 1's main finding, that the agent's tool reached storage as a shared identity rather than its own, doesn't map cleanly to any of these 12 risks. Agent identity and tool use are covered next, in `stride.md` (repudiation) and `owasp-agentic.md` (ASI03, Identity & Privilege Abuse).
+**The bigger gap is the framework's, not the system's.** 600-1 was written for generative AI, not agents. Part 1's main finding, that the agent's tool reached storage as a shared identity rather than its own, doesn't map cleanly to any of these 12 risks. Agent identity and tool use are covered in [stride.md](stride.md) (repudiation) and [owasp-agentic.md](owasp-agentic.md) (ASI03, Identity and Privilege Abuse).
