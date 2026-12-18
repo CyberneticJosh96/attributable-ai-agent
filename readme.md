@@ -2,7 +2,7 @@
 
 # Attributable AI Agent
 
-An AI agent on Microsoft Foundry that answers security questions from tamper-proof data, holds no secrets, can't write anything, and leaves a trail tying every read back to it. Built in a personal Azure trial.
+An AI agent on Microsoft Foundry that answers security questions from tamper proof data, holds no secrets, can't write anything, and leaves a trail tying every read back to it. Built in a personal Azure trial.
 
 **Status: complete.** Built and tested in October 2026, then threat modeled across five frameworks in November and December 2026.
 
